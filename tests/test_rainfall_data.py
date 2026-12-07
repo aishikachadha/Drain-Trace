@@ -1,5 +1,4 @@
 import pandas as pd
-import pytest
 
 from rainfall_data import _daily_summary, _event_summary, normalize_rainfall_frame
 
@@ -27,21 +26,27 @@ def test_nwic_schema_is_normalized_without_inventing_station_ids():
         _raw_rows(), "test source", "test.csv"
     )
 
-    assert observations["latitude"].tolist() == [28.796799] * 3
-    assert observations["longitude"].tolist() == [77.119038] * 3
+    assert observations["latitude"].isna().all()
+    assert observations["longitude"].isna().all()
     assert observations["source_latitude_column"].tolist() == [77.119038] * 3
+    assert observations["source_longitude_column"].tolist() == [28.796799] * 3
     assert metadata["station_id_field"] is None
-    assert "swapped" in metadata["coordinate_order_interpretation"]
-    assert "CRS" in metadata["coordinate_note"]
+    assert "unresolved" in metadata["coordinate_order_interpretation"]
+    assert "no axis reordering" in metadata["coordinate_note"]
 
 
-def test_unknown_coordinate_order_is_rejected():
+def test_raw_coordinate_fields_are_preserved_even_when_not_delhi_plausible():
     raw = _raw_rows()
     raw["Latitude"] = 5.0
     raw["Longitude"] = 5.0
 
-    with pytest.raises(ValueError, match="geographic ranges"):
-        normalize_rainfall_frame(raw, "test source", "test.csv")
+    observations, metadata = normalize_rainfall_frame(raw, "test source", "test.csv")
+
+    assert observations["source_latitude_column"].tolist() == [5.0] * 3
+    assert observations["source_longitude_column"].tolist() == [5.0] * 3
+    assert observations["latitude"].isna().all()
+    assert observations["longitude"].isna().all()
+    assert "unresolved" in metadata["coordinate_order_interpretation"]
 
 
 def test_daily_coverage_keeps_unobserved_hours_missing():

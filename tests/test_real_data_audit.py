@@ -83,26 +83,27 @@ def test_existing_pilot_cache_is_used_without_an_api_request(monkeypatch):
     assert error is None
 
 
-def test_rainfall_points_are_delhi_plausible_but_not_misrepresented_as_pilot_gauges():
+def test_rainfall_station_locations_remain_unresolved_and_unmapped():
     metadata = json.loads((DATA / "rainfall_metadata.json").read_text(encoding="utf-8"))
     stations = json.loads((DATA / "rainfall_stations.geojson").read_text(encoding="utf-8"))
-    south, west, north, east = _bbox()
 
     assert metadata["station_count"] == 6
     assert "not specified" in metadata["coordinate_reference_system"].lower()
-    inside_count = 0
     for station in stations["features"]:
-        longitude, latitude = station["geometry"]["coordinates"]
-        assert 28.0 <= latitude <= 29.2
-        assert 76.0 <= longitude <= 78.0
-        inside_count += int(south <= latitude <= north and west <= longitude <= east)
-    assert inside_count == 0
+        props = station["properties"]
+        assert station["geometry"] is None
+        assert props["coordinate_validation_status"] == "unresolved"
+        assert props["raw_source_latitude"] is not None
+        assert props["raw_source_longitude"] is not None
+        assert props["validated_latitude"] is None
+        assert props["validated_longitude"] is None
+    assert metadata["verified_station_location_count"] == 0
 
 
 def test_audit_snapshot_documents_unacquired_rasters():
     report = (DATA / "data_audit_report.md").read_text(encoding="utf-8")
     assert "No raster file" in report
-    assert "No station point falls inside" in report
+    assert "No rainfall station point is currently verified" in report
     assert "not ground-verified" in report
 
 

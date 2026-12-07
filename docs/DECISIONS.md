@@ -30,6 +30,10 @@ This is a record of choices visible in code and existing documentation. Reasons 
 
 **Observed:** OSM results are cached locally to avoid repeated Overpass queries during Streamlit reruns; rainfall outputs are prepared in a separate processing step and loaded by the dashboard. **Reason:** the code avoids unnecessary network calls and makes reruns use stable local files (inference). Refresh cadence and scheduled automation are not established.
 
+## Rainfall station coordinate handling
+
+**Current rule:** preserve NWIC's source `Latitude` and `Longitude` values as labelled. Their values do not place the stations in Delhi when read in that order, but reversing them based on plausible ranges is not authoritative confirmation. Because the resource does not establish CRS, order, or sensor identity, station locations remain unresolved; no points are plotted. The station map uses a fixed Delhi center/zoom and reports raw values and coverage in a table. This conservative change avoids implying that a plausible guess is a verified measurement location.
+
 ## Terrain and machine learning
 
 **Observed:** no DEM/land-cover raster pipeline, training labels, trained model, or AI prediction implementation is present. These are roadmap items, not current decisions or capabilities.

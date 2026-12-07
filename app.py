@@ -9,6 +9,7 @@ from streamlit_folium import st_folium
 
 from draintrace_engine import enrich_hotspots, simulate_intervention, risk_band
 from osm_data import bbox_from_point_geojson, load_osm_data
+from rainfall_station_map import make_rainfall_station_map, station_table_rows
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
@@ -305,37 +306,6 @@ def load_json_data(filename: str):
         return json.load(file)
 
 
-def make_rainfall_station_map(stations: dict):
-    features = stations.get("features", [])
-    if not features:
-        return None
-    coordinates = [feature["geometry"]["coordinates"] for feature in features]
-    center = [
-        sum(point[1] for point in coordinates) / len(coordinates),
-        sum(point[0] for point in coordinates) / len(coordinates),
-    ]
-    station_map = make_osm_base_map(center, zoom_start=10)
-    station_layer = folium.FeatureGroup(name="NWIC CSV station coordinates · validation status shown", show=True)
-    for feature in features:
-        properties = feature["properties"]
-        longitude, latitude = feature["geometry"]["coordinates"]
-        popup = (
-            "<b>" + html.escape(properties["station_name"]) + "</b><br>"
-            + "Agency: " + html.escape(properties["agency"]) + "<br>"
-            + "Coordinate status: " + html.escape(properties["coordinate_validation"]) + "<br>"
-            + html.escape(properties["station_id_status"])
-        )
-        folium.CircleMarker(
-            location=[latitude, longitude], radius=7, color="#6d28d9", weight=2,
-            fill=True, fill_color="#a78bfa", fill_opacity=0.85,
-            popup=folium.Popup(popup, max_width=360), tooltip=properties["station_name"],
-        ).add_to(station_layer)
-    station_layer.add_to(station_map)
-    folium.LayerControl(collapsed=False).add_to(station_map)
-    station_map.fit_bounds([[min(point[1] for point in coordinates), min(point[0] for point in coordinates)], [max(point[1] for point in coordinates), max(point[0] for point in coordinates)]])
-    return station_map
-
-
 def render_real_data_pilot():
     pilot_locations = load_pilot_locations()
     pilot_bbox = bbox_from_point_geojson(pilot_locations, padding_meters=1000)
@@ -388,7 +358,10 @@ def render_real_data_pilot():
 
     station_in_extent = [
         feature for feature in rainfall_stations.get("features", [])
-        if active_bbox[0] <= feature["geometry"]["coordinates"][1] <= active_bbox[2]
+        if feature.get("properties", {}).get("coordinate_validation_status") == "verified"
+        and feature.get("geometry")
+        and feature["geometry"].get("type") == "Point"
+        and active_bbox[0] <= feature["geometry"]["coordinates"][1] <= active_bbox[2]
         and active_bbox[1] <= feature["geometry"]["coordinates"][0] <= active_bbox[3]
     ]
 
@@ -402,7 +375,13 @@ def render_real_data_pilot():
     summary = st.columns(4)
     summary[0].metric("OSM features in selected extent", osm_metadata["feature_count"] if osm_metadata else len(osm_features.get("features", [])))
     summary[1].metric("NWIC rainfall records", rainfall_metadata["combined_observation_count"])
-    summary[2].metric("NWIC station coordinate points", len(rainfall_stations.get("features", [])))
+    summary[2].metric(
+        "Verified NWIC station locations",
+        sum(
+            feature.get("properties", {}).get("coordinate_validation_status") == "verified"
+            for feature in rainfall_stations.get("features", [])
+        ),
+    )
     summary[3].metric("Published location references", len(visible_waterlogging))
 
     map_tab, rainfall_tab, station_tab, audit_tab = st.tabs(
@@ -424,8 +403,8 @@ def render_real_data_pilot():
             st.caption("OSM data is unavailable; this view does not substitute synthetic OSM features.")
         if not station_in_extent:
             st.warning(
-                "No NWIC station coordinate falls inside this selected map extent. The separate station map "
-                "shows the Delhi-wide source coordinates and their validation status."
+                "No verified NWIC station location falls inside this selected map extent. The rainfall station "
+                "map preserves unresolved source coordinates without plotting them."
             )
         empty_hotspots = pd.DataFrame(columns=["lat", "lon"])
         empty_segments = pd.DataFrame(columns=["start_lat", "start_lon", "end_lat", "end_lon", "status"])
@@ -488,15 +467,27 @@ def render_real_data_pilot():
         )
 
     with station_tab:
-        st.subheader("Delhi-wide NWIC station coordinates")
+        st.subheader("Delhi-wide NWIC rainfall stations")
         st.warning(
-            "The CSV's coordinate labels appear reversed by their values. The map reorders them only after "
-            "range checks place them in Delhi; the source does not declare a CRS, and Nominatim did not resolve "
-            "five station names to exact features. Treat these as source-supplied candidate station positions pending NWIC confirmation."
+            "NWIC's source CSV labels the coordinate fields Latitude and Longitude, but values read in that order "
+            "do not locate these stations in Delhi. The portal does not publish a CRS or coordinate-order rule "
+            "for this resource. Similar-looking reversed values are not sufficient evidence, so unresolved stations "
+            "are not plotted. No verified station locations are currently available."
         )
-        station_map = make_rainfall_station_map(rainfall_stations)
-        if station_map:
-            st_folium(station_map, height=600, width=None, returned_objects=[])
+        st.markdown(
+            "**Legend:** <span style='color:#15803d'>●</span> verified station inside pilot; "
+            "<span style='color:#0369a1'>●</span> verified station elsewhere in Delhi. "
+            "Only independently verified coordinates appear as markers.",
+            unsafe_allow_html=True,
+        )
+        station_map = make_rainfall_station_map(rainfall_stations, pilot_bbox, make_osm_base_map)
+        st_folium(station_map, height=600, width=None, returned_objects=[])
+        st.caption(
+            "The map remains centered on Delhi at a city-scale zoom regardless of station data. "
+            "Station coordinates are not substituted with geocoded office addresses."
+        )
+        station_rows = station_table_rows(rainfall_stations, pilot_bbox)
+        st.dataframe(pd.DataFrame(station_rows), width="stretch", hide_index=True)
 
     with audit_tab:
         st.subheader("Dataset provenance and limitations")

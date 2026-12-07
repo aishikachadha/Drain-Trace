@@ -3,7 +3,7 @@
 **Status date:** 2026-12-07
 **Repository version label:** `v0.3-real-data-pilot`
 **Baseline commit:** `afca914921b863ea693af0e7958c5b55b091b586`
-**Current handoff docs:** prepared in the working tree; not committed.
+**Current task changes:** uncommitted; no commit was created.
 
 ## Architecture and features
 
@@ -11,7 +11,7 @@ DrainTrace is a Streamlit/Folium Central Delhi geospatial pilot. `app.py` defaul
 
 ## Data currently available
 
-- NWIC Delhi hourly rainfall resource snapshots labelled 2021–2025 and 2026–2030, plus 1,180 normalized observations, daily summaries, event clusters, six provisional station points, and metadata. Actual observed coverage is 2023-06-25 through 2026-11-13; station coordinate/CRS and timezone semantics are unresolved.
+- NWIC Delhi hourly rainfall resource snapshots labelled 2021–2025 and 2026–2030, plus 1,180 observations, daily summaries, event clusters, six station records, and metadata. Actual observed coverage is 2023-06-25 through 2026-11-13. Raw station coordinate columns are preserved; no locations are currently verified or plotted because source axis order and CRS are unconfirmed.
 - Central Delhi pilot OSM snapshot: 3,192 community-mapped features, with source/retrieval metadata. An older 13-feature OSM snapshot and metadata remain available.
 - Five approximate, sourced waterlogging references and six pilot location anchors, with provenance/uncertainty metadata.
 - Three explicitly synthetic demonstration CSVs (six rows each).
@@ -21,7 +21,7 @@ See the [data catalog](docs/DATA_CATALOG.md) for schemas, counts, coverage, sour
 
 ## Known limitations and issues
 
-- Rainfall source CRS, station coordinate field semantics, timezone, and source license are not confirmed from the local portal metadata. The input coordinate values are axis-normalized provisionally; six stations are outside the pilot and telemetry coverage is sparse.
+- Rainfall source CRS, station coordinate field semantics, and timezone are not confirmed. The original values labelled Latitude/Longitude do not locate stations in Delhi as labelled; range-based axis swapping was removed. The live NWIC resource page says “Other (Open)” for the license, but exact terms remain unclear. No rainfall station is currently geographically verified; telemetry coverage is sparse.
 - News reports identify landmarks or corridors rather than exact incident coordinates/dates. Geocoded references are approximate, and the records are not exhaustive or an official incident inventory.
 - OSM is community mapping; it does not verify whether a feature is underground, operational, or complete. An absent mapped feature is not evidence of physical absence.
 - The demonstration score's weights are heuristic, not calibrated from labels. No machine-learning model exists.
@@ -30,11 +30,11 @@ See the [data catalog](docs/DATA_CATALOG.md) for schemas, counts, coverage, sour
 
 ## Tests and verification
 
-Verified 2026-12-07: 23 pytest tests passed; `compileall` succeeded for the four source modules and tests; Streamlit AppTest completed without exceptions in real-data and synthetic modes. Re-run [the documented checks](docs/DEVELOPMENT.md) after changes; results in a new environment may differ.
+Verified 2026-12-07: 29 pytest tests passed; compilation succeeded for all application and test Python modules; Streamlit AppTest completed both real-data and synthetic modes without exceptions. The real-data station table rendered six rows. Re-run [the documented checks](docs/DEVELOPMENT.md) after changes.
 
 ## Pending phases and next task
 
-The roadmap in [docs/ROADMAP.md](docs/ROADMAP.md) covers repository handover, existing dashboard/data quality, real-data validation, terrain, feature data, model evaluation, explainability, and deployment. The handover documentation is being prepared now; no subsequent development task is approved. A candidate next task for owner approval is confirming NWIC station IDs, coordinate/CRS semantics, and timezone from authoritative source metadata. Do not begin it without approval.
+The roadmap in [docs/ROADMAP.md](docs/ROADMAP.md) covers repository handover, existing dashboard/data quality, real-data validation, terrain, feature data, model evaluation, explainability, and deployment. This approved task corrects station-map handling while leaving authoritative station coordinate semantics unresolved. The recommended next task is to obtain station-specific coordinate order, CRS, and identity metadata from NWIC/Delhi SW GW; do not infer or map points until that source confirmation is available.
 
 ## Documentation and handoff
 

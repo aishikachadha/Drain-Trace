@@ -8,6 +8,8 @@ from typing import Any
 
 import pandas as pd
 
+from rainfall_station_map import validate_station_coordinates
+
 NWIC_DATASET_URL = (
     "https://nwdp.nwic.gov.in/dataset/"
     "rainfall-telemetry-hourly-delhi-surface-water-groundwater-department"
@@ -23,6 +25,7 @@ NWIC_2026_2030_RESOURCE_URL = (
     "rainfall_tel_hr_delhi_sw_gw_dl_2026_2030.csv"
 )
 PORTAL_UPDATED_UTC = "2026-12-04T00:31:00Z"
+COORDINATE_METADATA_REVIEW_DATE = "2026-12-07"
 EVENT_GAP_HOURS = 6
 
 REQUIRED_COLUMNS = {
@@ -49,30 +52,16 @@ def normalize_rainfall_frame(
     if source_latitude.isna().any() or source_longitude.isna().any():
         raise ValueError("Source coordinate fields contain missing or non-numeric values")
 
-    # The supplied NWIC file labels ~77° values Latitude and ~28° values Longitude.
-    # Confirm the city-shaped ranges before correcting axis order; never guess by row.
-    if source_latitude.between(60, 100).all() and source_longitude.between(0, 50).all():
-        latitude = source_longitude
-        longitude = source_latitude
-        coordinate_note = (
-            "The source's Latitude column contains 76.87–77.31 and Longitude contains "
-            "28.54–28.80. These fall in longitude and latitude ranges respectively for Delhi; "
-            "analysis latitude/longitude were reordered. Raw source columns are retained below. "
-            "The source does not state a CRS, so EPSG:4326 remains an interpretation requiring confirmation."
-        )
-        coordinate_order = "source Latitude/Longitude labels appear swapped; normalized as latitude=source Longitude, longitude=source Latitude"
-    elif source_latitude.between(0, 50).all() and source_longitude.between(60, 100).all():
-        latitude = source_latitude
-        longitude = source_longitude
-        coordinate_note = "Source coordinate columns fall in ordinary latitude/longitude ranges; no axis swap applied. CRS is not specified by the source."
-        coordinate_order = "as labelled"
-    else:
-        raise ValueError(
-            "Coordinate values do not fit supported geographic ranges; refusing to map them without review"
-        )
-
-    if not latitude.between(28.0, 29.2).all() or not longitude.between(76.0, 78.0).all():
-        raise ValueError("Normalized station coordinates fall outside the Delhi validation envelope")
+    # Preserve the NWIC fields as labelled. Plausible reversed values alone
+    # cannot establish axis order, CRS, or station identity.
+    latitude = pd.Series(pd.NA, index=raw.index, dtype="Float64")
+    longitude = pd.Series(pd.NA, index=raw.index, dtype="Float64")
+    coordinate_note = (
+        "Raw source Latitude and Longitude fields are retained as supplied. Read in the labelled order, "
+        "the values do not locate the stations in Delhi. The source does not declare coordinate order or CRS; "
+        "no axis reordering or station locations are inferred."
+    )
+    coordinate_order = "unresolved; source fields retained as labelled, no axis reordering performed"
 
     timestamp = pd.to_datetime(raw["Data Acquisition Time"], format="%d-%m-%Y %H:%M", errors="coerce")
     rainfall = pd.to_numeric(raw["Telemetry Hourly Rainfall (mm)"], errors="coerce")
@@ -121,7 +110,7 @@ def normalize_rainfall_frame(
         "coordinate_order_interpretation": coordinate_order,
         "coordinate_note": coordinate_note,
         "source_timezone": "Not stated in downloaded CSV; timestamps preserved as local naive values.",
-        "source_crs": "Not stated in downloaded CSV; geographic interpretation is plausible but not independently confirmed.",
+        "source_crs": "Not stated in downloaded CSV; geographic interpretation is unconfirmed.",
     }
     return normalized, info
 
@@ -217,25 +206,36 @@ def _event_summary(observations: pd.DataFrame) -> pd.DataFrame:
 def _station_collection(observations: pd.DataFrame) -> dict[str, Any]:
     features = []
     for station, group in observations.groupby("station_name", sort=True):
-        coordinates = group[["longitude", "latitude"]].drop_duplicates()
-        if len(coordinates) != 1:
-            raise ValueError(f"Station {station!r} has inconsistent coordinates across records")
+        source_coordinates = group[["source_latitude_column", "source_longitude_column"]].drop_duplicates()
+        if len(source_coordinates) != 1:
+            raw_latitude = raw_longitude = None
+            validation = {
+                "status": "unresolved",
+                "note": "Source coordinate fields vary across records for this station.",
+            }
+        else:
+            raw_latitude, raw_longitude = source_coordinates.iloc[0].tolist()
+            validation = validate_station_coordinates(raw_latitude, raw_longitude)
         row = group.iloc[0]
-        longitude, latitude = coordinates.iloc[0].tolist()
         features.append(
             {
                 "type": "Feature",
-                "geometry": {"type": "Point", "coordinates": [float(longitude), float(latitude)]},
+                "geometry": None,
                 "properties": {
                     "station_name": station,
                     "agency": row["agency"],
                     "station_id": None,
                     "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+                    "raw_source_latitude": float(raw_latitude) if pd.notna(raw_latitude) else None,
+                    "raw_source_longitude": float(raw_longitude) if pd.notna(raw_longitude) else None,
+                    "validated_latitude": None,
+                    "validated_longitude": None,
                     "observation_count": int(len(group)),
                     "coverage_start": group["timestamp_local_naive"].min().isoformat(sep=" "),
                     "coverage_end": group["timestamp_local_naive"].max().isoformat(sep=" "),
-                    "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
-                    "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation.",
+                    "coordinates_from": "NWIC CSV raw Latitude/Longitude fields; no coordinates derived",
+                    "coordinate_validation_status": validation["status"],
+                    "coordinate_validation_note": validation["note"],
                 },
             }
         )
@@ -326,14 +326,23 @@ def process_rainfall_resources(
         "rainfall_measurement_field": "Telemetry Hourly Rainfall (mm)",
         "rainfall_units": "mm as stated by NWIC column name",
         "coordinate_source_fields": ["Latitude", "Longitude"],
-        "coordinate_axis_order_normalized": True,
-        "coordinate_reference_system": "Not specified by source; values map plausibly to Delhi after axis reordering; confirmation from data producer is still needed.",
-        "spatial_coverage_wgs84_interpreted": {
-            "south": float(observations["latitude"].min()),
-            "west": float(observations["longitude"].min()),
-            "north": float(observations["latitude"].max()),
-            "east": float(observations["longitude"].max()),
+        "coordinate_axis_order_normalized": False,
+        "coordinate_reference_system": "Not specified by source; raw fields preserved; coordinate order and CRS remain unresolved.",
+        "coordinate_metadata_review": {
+            "checked_on_utc_date": COORDINATE_METADATA_REVIEW_DATE,
+            "resource_page": NWIC_DATASET_URL,
+            "finding": "The NWIC resource page identifies CSV and API formats but does not publish a CRS, coordinate-order rule, or station-specific coordinate registry for these rainfall stations.",
+            "license_label": "Other (Open), as displayed on the resource metadata pages; exact terms are not specified there.",
         },
+        "verified_station_location_count": sum(
+            feature["properties"]["coordinate_validation_status"] == "verified"
+            for feature in stations["features"]
+        ),
+        "station_coordinate_limitation": (
+            "Raw CSV fields labelled Latitude and Longitude are retained without reordering. Their values, "
+            "read in the labelled order, do not locate the stations in Delhi. Plausible reversed values alone "
+            "do not verify axis order, CRS, or station identity. No station points are currently verified."
+        ),
         "estimated_temporal_completeness": "Daily/hour-slot completeness is reported from observed timestamps; missing hours are not filled with zero.",
         "event_cluster_rule": f"Positive readings grouped by station and split by a gap greater than {EVENT_GAP_HOURS} hours; these are computed clusters, not official storm/event labels.",
         "outputs": [

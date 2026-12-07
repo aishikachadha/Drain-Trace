@@ -10,7 +10,7 @@ This roadmap separates current implementation from proposed work. Phases 2–8 a
 - **Acceptance:** docs links resolve; claims/counts match files; code/data/dependencies/history unchanged; tests pass.
 - **Risks:** stale metadata or overstating uncertain source details.
 - **Must not claim:** that documentation changes are committed, or that planned work exists.
-- **Complete when:** review confirms docs-only scope and verification succeeds. Current status: prepared in working tree, not committed.
+- **Complete when:** review confirms docs-only scope and verification succeeds. Current status: completed and committed in the repository handover baseline.
 
 ## Phase 2 — Existing dashboard and data-quality improvements
 
