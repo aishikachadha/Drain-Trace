@@ -37,6 +37,7 @@ app.py                   Streamlit dashboard and Folium maps
 draintrace_engine.py     Demonstration priority score and what-if calculation
 osm_data.py              Overpass retrieval, GeoJSON conversion and local cache
 rainfall_data.py         NWIC CSV validation and offline processing
+rainfall_analysis.py     Station/date filters and observed-record statistics
 rainfall_station_map.py  Conservative station validation and Delhi map
 data/                    Source snapshots, derived files, GeoJSON and metadata
 tests/                   Pytest coverage for engine, OSM, rainfall and data audit

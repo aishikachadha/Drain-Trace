@@ -83,6 +83,7 @@ def normalize_rainfall_frame(
             "source_longitude_column": source_longitude,
             "latitude": latitude,
             "longitude": longitude,
+            "source_timestamp": raw["Data Acquisition Time"].astype(str),
             "timestamp_local_naive": timestamp,
             "rainfall_mm": rainfall,
         }
@@ -322,6 +323,7 @@ def process_rainfall_resources(
         "station_id_field_present": any(item["station_id_field"] for item in resource_metadata),
         "station_id_limitation": "Neither downloaded CSV has a station-ID field. Station names are retained as labels and grouping keys; no ID was invented.",
         "timestamp_format_in_source": "DD-MM-YYYY HH:MM",
+        "source_timestamp_preserved": "Data Acquisition Time is retained verbatim in source_timestamp; timestamp_local_naive is parsed for date filtering only.",
         "timestamp_timezone": "Not specified by the source; parsed timestamps remain naive and are not converted.",
         "rainfall_measurement_field": "Telemetry Hourly Rainfall (mm)",
         "rainfall_units": "mm as stated by NWIC column name",

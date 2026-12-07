@@ -30,6 +30,11 @@ def test_nwic_schema_is_normalized_without_inventing_station_ids():
     assert observations["longitude"].isna().all()
     assert observations["source_latitude_column"].tolist() == [77.119038] * 3
     assert observations["source_longitude_column"].tolist() == [28.796799] * 3
+    assert observations["source_timestamp"].tolist() == [
+        "25-06-2023 14:30",
+        "25-06-2023 15:30",
+        "25-06-2023 23:30",
+    ]
     assert metadata["station_id_field"] is None
     assert "unresolved" in metadata["coordinate_order_interpretation"]
     assert "no axis reordering" in metadata["coordinate_note"]
