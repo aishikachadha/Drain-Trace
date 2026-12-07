@@ -1,0 +1,37 @@
+# Architecture
+
+## Entry point and modules
+
+- `app.py` is the Streamlit entry point (`streamlit run app.py`). It selects the real-data pilot or explicitly opted-in synthetic demonstration, loads local datasets, renders metrics/charts/maps, and builds Folium feature groups and layer controls.
+- `draintrace_engine.py` contains the demonstration priority score, risk bands, and what-if calculation. The real-data pilot does not use this score as a validated prediction.
+- `osm_data.py` builds Overpass requests, converts OSM elements to GeoJSON, manages local cache/metadata, and exposes helpers used to locate the study bounds and load mapped features.
+- `rainfall_data.py` validates and processes NWIC CSV resources into normalized observations, daily summaries, event clusters, station GeoJSON, and metadata. This is an offline processing module; the dashboard loads its prepared files rather than downloading and reprocessing the portal on each rerun.
+- `tests/` contains pytest tests for the scoring engine, OSM conversion/cache and empty-data handling, rainfall processing, and real-data audit expectations.
+
+## Dashboard and navigation
+
+The sidebar mode selector defaults to **Real-data pilot**. Its tabs are Central Delhi map, Rainfall analysis, Rainfall station map, and Data audit. These show community-mapped OSM, approximate reported waterlogging references, prepared rainfall summaries/station points, and dataset metadata/limitations.
+
+The separately selectable **Synthetic demonstration** retains the original candidate dashboard: controls, map, priority queue, selected-candidate details, evidence confidence, weighted contribution explanation, and what-if simulation. Its example records are synthetic and must not be interpreted as observations.
+
+Folium provides the interactive map, with an OpenStreetMap basemap and separate styled feature groups/layer control. OSM infrastructure is community-mapped and does not verify an underground asset or its condition.
+
+## Data flow
+
+```text
+NWIC portal CSVs ──(offline validation/normalization: rainfall_data.py)──> prepared CSV/GeoJSON + metadata ─┐
+                                                                                                          ├─> app.py tabs/charts/maps
+Overpass API ───────(osm_data.py, local cached GeoJSON + metadata)─────────────────────────────────────────┤
+News/PWD + OSM geocoding ──(curated approximate references + metadata)────────────────────────────────────┤
+Synthetic CSVs ───────────────────────────────────────────────────────> opt-in demonstration branch ───────┘
+```
+
+The checked-in prepared data has provenance files in `data/`. Refresh or regeneration procedures and limitations are summarized in [DATA_CATALOG.md](DATA_CATALOG.md). Failure to find a mapped feature does not establish that infrastructure is absent.
+
+## Current scoring algorithm
+
+The existing demonstration score is `P = 0.30R + 0.30W + 0.25D + 0.15E`, where each input is on a 0–100 scale: runoff convergence (`R`), waterlogging evidence (`W`), drainage gap (`D`), and population exposure (`E`). Bands are High at 70 or greater, Moderate at 45 or greater, and Low below 45. The what-if control changes the selected demonstration candidate's drainage-gap input by the chosen reduction and recalculates the same weighted score. See `draintrace_engine.py`; do not change it without explicit approval. It is a heuristic, not a model trained on verified outcomes.
+
+## Data modes and tests
+
+Mode selection is explicit, defaults to real pilot data, and does not silently fall back to synthetic records. The synthetic mode is an opt-in demonstration. The test suite uses pytest, with separate modules for the engine, OSM, rainfall, and real-data audit. Dashboard smoke checks can use Streamlit's `AppTest` for both mode paths; instructions are in [DEVELOPMENT.md](DEVELOPMENT.md).
