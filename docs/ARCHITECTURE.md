@@ -6,12 +6,13 @@
 - `draintrace_engine.py` contains the demonstration priority score, risk bands, and what-if calculation. The real-data pilot does not use this score as a validated prediction.
 - `osm_data.py` builds Overpass requests, converts OSM elements to GeoJSON, manages local cache/metadata, and exposes helpers used to locate the study bounds and load mapped features.
 - `rainfall_data.py` validates and processes NWIC CSV resources into normalized observations, daily summaries, event clusters, station GeoJSON, and metadata. This is an offline processing module; the dashboard loads its prepared files rather than downloading and reprocessing the portal on each rerun.
+- `rainfall_analysis.py` provides testable station/date filtering, observed-record statistics, duplicate/missing-value checks, and between-record gap summaries. It does not interpolate readings or calculate new daily/event totals.
 - `rainfall_station_map.py` validates station coordinate evidence conservatively, creates the Delhi-centered station map, and prepares the station information table. A point is plotted only when CRS, coordinate order, and authoritative station location are confirmed.
-- `tests/` contains pytest tests for the scoring engine, OSM conversion/cache and empty-data handling, rainfall processing, and real-data audit expectations.
+- `tests/` contains pytest tests for the scoring engine, OSM conversion/cache and empty-data handling, rainfall processing and analysis, and real-data audit expectations.
 
 ## Dashboard and navigation
 
-The sidebar mode selector defaults to **Real-data pilot**. Its tabs are Central Delhi map, Rainfall analysis, Rainfall station map, and Data audit. These show community-mapped OSM, approximate reported waterlogging references, prepared rainfall summaries/station points, and dataset metadata/limitations.
+The sidebar mode selector defaults to **Real-data pilot**. Its tabs are Central Delhi map, Rainfall analysis, Rainfall station map, and Data audit. These show community-mapped OSM, approximate reported waterlogging references, filtered observed rainfall records and coverage, unresolved station locations, and dataset metadata/limitations.
 
 The separately selectable **Synthetic demonstration** retains the original candidate dashboard: controls, map, priority queue, selected-candidate details, evidence confidence, weighted contribution explanation, and what-if simulation. Its example records are synthetic and must not be interpreted as observations.
 

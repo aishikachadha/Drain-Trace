@@ -29,7 +29,7 @@ Open the local URL printed by Streamlit (normally `http://localhost:8501`). Stop
 
 ```powershell
 python -m pytest -q
-python -m compileall -q app.py draintrace_engine.py osm_data.py rainfall_data.py tests
+python -m compileall -q app.py draintrace_engine.py osm_data.py rainfall_data.py rainfall_station_map.py rainfall_analysis.py tests
 ```
 
 Dashboard smoke check with Streamlit `AppTest` (run from repository root):

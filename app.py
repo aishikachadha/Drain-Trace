@@ -9,6 +9,17 @@ from streamlit_folium import st_folium
 
 from draintrace_engine import enrich_hotspots, simulate_intervention, risk_band
 from osm_data import bbox_from_point_geojson, load_osm_data
+from rainfall_analysis import (
+    ALL_STATIONS_LABEL,
+    available_station_choices,
+    data_quality_summary,
+    filter_rainfall_observations,
+    export_observations_csv,
+    observation_table,
+    observed_statistics,
+    station_observation_summary,
+    validate_observation_schema,
+)
 from rainfall_station_map import make_rainfall_station_map, station_table_rows
 
 BASE_DIR = Path(__file__).parent
@@ -275,9 +286,12 @@ def load_waterlogging_evidence():
 
 
 @st.cache_data
-def load_rainfall_observations():
+def load_rainfall_observations(file_mtime_ns: int, file_size: int):
+    # Include the file signature in Streamlit's cache key so an app left running
+    # across data regeneration cannot reuse a DataFrame with an old schema.
     data = pd.read_csv(DATA_DIR / "rainfall_observations.csv", parse_dates=["timestamp_local_naive"])
     data["timestamp_local_naive"] = pd.to_datetime(data["timestamp_local_naive"])
+    validate_observation_schema(data)
     return data
 
 
@@ -306,6 +320,164 @@ def load_json_data(filename: str):
         return json.load(file)
 
 
+def _render_rainfall_analysis(observations: pd.DataFrame, metadata: dict):
+    """Render descriptive statistics and individual, observed rainfall readings."""
+    st.subheader("Historical rainfall observations")
+    st.caption(
+        f"Source: {metadata['source']} · downloaded {metadata['downloaded_on_utc_date']} UTC · "
+        f"portal resource last updated {metadata['portal_last_updated_utc']}. "
+        "All summaries describe received records; they do not estimate continuous rainfall."
+    )
+
+    all_stats = observed_statistics(observations)
+    overview = st.columns(4)
+    overview[0].metric("Observed records in source files", f"{all_stats['observation_count']:,}")
+    overview[1].metric("Stations in source files", all_stats["station_count"])
+    overview[2].metric("Maximum recorded rainfall", f"{all_stats['maximum_rainfall_mm']:.1f} mm")
+    overview[3].metric("Median recorded rainfall", f"{all_stats['median_rainfall_mm']:.1f} mm")
+
+    timestamp_values = pd.to_datetime(observations["timestamp_local_naive"], errors="coerce").dropna()
+    first_date = timestamp_values.min().date()
+    last_date = timestamp_values.max().date()
+    station_names = available_station_choices(observations)[1:]
+
+    left, right = st.columns([1, 2])
+    with left:
+        station_scope = st.radio(
+            "Station selection",
+            ["All stations", "Choose stations"],
+            horizontal=True,
+            key="rainfall_station_scope",
+        )
+        if station_scope == "All stations":
+            selected_stations = [ALL_STATIONS_LABEL]
+        else:
+            selected_stations = st.multiselect(
+                "Station names to include",
+                station_names,
+                default=station_names,
+                key="rainfall_station_selection",
+                help="Choose one station for an individual view or several for comparison.",
+            )
+    with right:
+        date_range = st.date_input(
+            "Observation date range",
+            value=(first_date, last_date),
+            min_value=first_date,
+            max_value=last_date,
+            format="YYYY-MM-DD",
+            key="rainfall_date_range",
+            help="Both selected dates are included. Times remain as reported; no timezone is assumed.",
+        )
+
+    if isinstance(date_range, (tuple, list)) and len(date_range) == 2:
+        start_date, end_date = date_range
+    else:
+        st.info("Choose both a start date and an end date to filter observations.")
+        return
+
+    filtered = filter_rainfall_observations(
+        observations, selected_stations, start_date, end_date
+    )
+    stats = observed_statistics(filtered)
+
+    st.markdown("#### Summary for the current selection")
+    summary = st.columns(5)
+    summary[0].metric("Observed records", f"{stats['observation_count']:,}")
+    summary[1].metric("Stations represented", stats["station_count"])
+    summary[2].metric(
+        "Maximum observed (mm)",
+        f"{stats['maximum_rainfall_mm']:.1f}" if stats["maximum_rainfall_mm"] is not None else "Unknown",
+    )
+    summary[3].metric(
+        "Median observed (mm)",
+        f"{stats['median_rainfall_mm']:.1f}" if stats["median_rainfall_mm"] is not None else "Unknown",
+    )
+    summary[4].metric(
+        "Mean observed (mm)",
+        f"{stats['mean_rainfall_mm']:.2f}" if stats["mean_rainfall_mm"] is not None else "Unknown",
+        help="Mean across received readings only; it is not weighted for the time gaps between records.",
+    )
+    if stats["first_timestamp"] is not None:
+        st.caption(
+            f"Filtered timestamp coverage: {stats['first_timestamp']} to {stats['last_timestamp']} "
+            "(source timezone unspecified; timestamps are shown without conversion)."
+        )
+
+    if filtered.empty:
+        st.info("No rainfall observations match the selected stations and date range.")
+    else:
+        st.markdown("#### Observed rainfall over time")
+        st.caption(
+            "Each dot is an individual source reading. The chart does not connect, interpolate, or fill gaps. "
+            "For station comparisons, overlapping calendar dates do not establish that stations measured the same event."
+        )
+        st.scatter_chart(
+            filtered,
+            x="timestamp_local_naive",
+            y="rainfall_mm",
+            color="station_name" if stats["station_count"] > 1 else None,
+            x_label="Source timestamp (timezone unspecified)",
+            y_label="Observed rainfall (mm, as labelled in source CSV)",
+            height=380,
+        )
+
+        by_station = station_observation_summary(filtered)
+        st.markdown("#### Records and coverage by station")
+        st.caption(
+            "Counts and date spans describe received records. A gap is an elapsed interval longer than one hour "
+            "between consecutive rows for the same station; it does not indicate a zero-rainfall reading."
+        )
+        display_coverage = by_station.rename(
+            columns={
+                "station_name": "Station name",
+                "observation_count": "Observed records",
+                "first_timestamp": "First observed timestamp",
+                "last_timestamp": "Last observed timestamp",
+                "gaps_over_one_hour": "Between-record gaps over 1 hour",
+                "longest_between_record_gap": "Longest between-record gap",
+            }
+        )
+        st.bar_chart(by_station.set_index("station_name")[["observation_count"]], height=220)
+        st.dataframe(display_coverage, width="stretch", hide_index=True)
+
+    st.markdown("#### Filtered observation records")
+    table = observation_table(filtered)
+    st.dataframe(table, width="stretch", hide_index=True)
+    st.download_button(
+        "Download filtered observations as CSV",
+        data=export_observations_csv(filtered),
+        file_name="draintrace_filtered_rainfall_observations.csv",
+        mime="text/csv",
+        disabled=filtered.empty,
+        key="download_filtered_rainfall",
+    )
+
+    st.markdown("#### Data quality and interpretation")
+    quality = data_quality_summary(filtered)
+    quality_columns = st.columns(4)
+    quality_columns[0].metric("Missing source cells (all files)", f"{metadata['missing_raw_cell_count']:,}")
+    quality_columns[1].metric("Missing required values (view)", quality["missing_required_values"])
+    quality_columns[2].metric("Duplicate station timestamps (view)", quality["duplicate_station_timestamp_rows"])
+    quality_columns[3].metric("Exact duplicate rows (view)", quality["duplicate_full_rows"])
+    all_gaps = station_observation_summary(observations)
+    total_long_gaps = int(all_gaps["gaps_over_one_hour"].sum()) if not all_gaps.empty else 0
+    longest_gap = all_gaps["longest_between_record_gap"].max() if not all_gaps.empty else None
+    st.caption(
+        f"Across all {len(observations):,} source records there are {total_long_gaps:,} between-record gaps "
+        f"longer than one hour; the longest observed gap is {longest_gap}. These describe sparse sampling and "
+        "are not estimated missing rainfall values."
+    )
+    st.info(
+        "Station coordinates are unresolved: no station CRS or axis-order rule is published, so the station map "
+        "does not plot these records. The source timezone is also unspecified; timestamps are not labelled IST "
+        "or converted. The rainfall column is labelled in millimetres (mm) by the NWIC CSV."
+    )
+
+    with st.expander("Advanced rainfall source metadata"):
+        st.json(metadata)
+
+
 def render_real_data_pilot():
     pilot_locations = load_pilot_locations()
     pilot_bbox = bbox_from_point_geojson(pilot_locations, padding_meters=1000)
@@ -314,9 +486,11 @@ def render_real_data_pilot():
     original_bbox = tuple(original_bbox_values[key] for key in ("south", "west", "north", "east"))
     rainfall_metadata = load_json_data("rainfall_metadata.json")
     waterlogging_metadata = load_json_data("waterlogging_metadata.json")
-    rainfall_observations = load_rainfall_observations()
-    rainfall_daily = load_rainfall_daily_summary()
-    rainfall_events = load_rainfall_events()
+    rainfall_path = DATA_DIR / "rainfall_observations.csv"
+    rainfall_stat = rainfall_path.stat()
+    rainfall_observations = load_rainfall_observations(
+        rainfall_stat.st_mtime_ns, rainfall_stat.st_size
+    )
     rainfall_stations = load_rainfall_stations()
     waterlogging_records = load_waterlogging_evidence()
 
@@ -423,48 +597,7 @@ def render_real_data_pilot():
         st_folium(map_view, height=600, width=None, returned_objects=[])
 
     with rainfall_tab:
-        st.subheader("Observed NWIC telemetry rainfall")
-        st.caption(
-            f"Source: {rainfall_metadata['source']} · downloaded {rainfall_metadata['downloaded_on_utc_date']} UTC · "
-            f"portal updated {rainfall_metadata['portal_last_updated_utc']} · "
-            f"observed records {rainfall_metadata['observed_temporal_coverage_start']} to "
-            f"{rainfall_metadata['observed_temporal_coverage_end']} (source timezone unspecified)."
-        )
-        station_names = sorted(rainfall_observations["station_name"].unique().tolist())
-        station_name = st.selectbox("Rain gauge", station_names, key="real_rainfall_station")
-        station_observations = rainfall_observations[
-            rainfall_observations["station_name"] == station_name
-        ].sort_values("timestamp_local_naive")
-        station_daily = rainfall_daily[rainfall_daily["station_name"] == station_name].copy()
-        coverage_row = next(
-            item for item in rainfall_metadata["hourly_slot_coverage_by_station"]
-            if item["station_name"] == station_name
-        )
-        st.caption(
-            f"{len(station_observations)} received records · estimated hourly-slot coverage "
-            f"{coverage_row['hour_slot_coverage_percent_in_observed_span']:.3f}% between the first and last "
-            "observed hours. Unreceived hours are unknown, not dry readings."
-        )
-        hourly_chart = station_observations[["timestamp_local_naive", "rainfall_mm"]]
-        st.markdown("**Reported telemetry readings (gaps are left as gaps)**")
-        # A scatter plot avoids drawing a continuous line across long periods
-        # where the telemetry file contains no observations.
-        st.scatter_chart(hourly_chart, x="timestamp_local_naive", y="rainfall_mm", height=250)
-        st.markdown("**Daily sum of received measurements (partial days are not treated as complete)**")
-        daily_chart = station_daily.set_index(pd.to_datetime(station_daily["date"]))[["observed_rainfall_sum_mm"]]
-        st.line_chart(daily_chart, height=250)
-        st.dataframe(
-            station_daily[["date", "observed_rainfall_sum_mm", "received_records", "hour_slot_coverage_percent", "daily_total_is_complete"]],
-            width="stretch",
-            hide_index=True,
-        )
-        st.markdown("**Computed wet-reading clusters**")
-        st.caption("Clusters split at a gap over 6 hours; they are a transparent grouping rule, not official storm labels.")
-        st.dataframe(
-            rainfall_events[rainfall_events["station_name"] == station_name],
-            width="stretch",
-            hide_index=True,
-        )
+        _render_rainfall_analysis(rainfall_observations, rainfall_metadata)
 
     with station_tab:
         st.subheader("Delhi-wide NWIC rainfall stations")

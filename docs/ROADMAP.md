@@ -1,6 +1,6 @@
 # Development roadmap
 
-This roadmap separates current implementation from proposed work. Phases 2–8 are plans, not implemented features. Phase 1 is the documentation handover in this change and remains uncommitted until reviewed.
+This roadmap separates current implementation from proposed work. Phases 2–8 are plans, not implemented features. The repository handover (Phase 1) is complete and was committed in `40fcd0d`; subsequent product tasks remain separately scoped and require approval.
 
 ## Phase 1 — Repository handover
 
