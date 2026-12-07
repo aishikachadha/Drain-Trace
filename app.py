@@ -8,6 +8,7 @@ import streamlit as st
 from streamlit_folium import st_folium
 
 from draintrace_engine import enrich_hotspots, simulate_intervention, risk_band
+from data_audit import build_dataset_registry, build_quality_indicators
 from osm_data import bbox_from_point_geojson, load_osm_data
 from rainfall_analysis import (
     ALL_STATIONS_LABEL,
@@ -478,6 +479,115 @@ def _render_rainfall_analysis(observations: pd.DataFrame, metadata: dict):
         st.json(metadata)
 
 
+def _render_data_audit(
+    osm_features: dict,
+    osm_metadata: dict | None,
+    rainfall_metadata: dict,
+    waterlogging_metadata: dict,
+    waterlogging_records: pd.DataFrame,
+    rainfall_stations: dict,
+    rainfall_observations: pd.DataFrame,
+):
+    """Present a decision-friendly overview with technical evidence below it."""
+    st.subheader("Data quality and source coverage")
+    st.caption(
+        "This page describes the local datasets currently used by DrainTrace. It reports observed counts and known gaps; "
+        "it does not assign completeness or accuracy scores."
+    )
+
+    verified_count = sum(
+        (feature.get("properties") or {}).get("coordinate_validation_status") == "verified"
+        for feature in rainfall_stations.get("features", [])
+    )
+    station_count = len(rainfall_stations.get("features", []))
+    cards = [
+        ("OpenStreetMap infrastructure", f"{len(osm_features.get('features', [])):,}", "Community-mapped features in the selected OSM snapshot"),
+        ("NWIC rainfall observations", f"{len(rainfall_observations):,}", "Observed telemetry rows; gaps remain unknown"),
+        ("Waterlogging references", f"{len(waterlogging_records):,}", "Approximate public-report place references"),
+        ("Rainfall station locations", f"{verified_count} / {station_count}", "Verified / station records; unresolved locations are not mapped"),
+        ("Elevation data", "Not loaded", "No Copernicus DEM raster is present"),
+        ("Land-cover data", "Not loaded", "No ESA WorldCover raster is present"),
+    ]
+    for start in (0, 3):
+        columns = st.columns(3)
+        for column, (label, value, note) in zip(columns, cards[start : start + 3]):
+            with column:
+                with st.container(border=True):
+                    st.metric(label, value)
+                    st.caption(note)
+
+    registry = build_dataset_registry(
+        DATA_DIR, osm_features, osm_metadata, rainfall_metadata, waterlogging_metadata
+    )
+    st.markdown("#### Dataset registry")
+    st.caption(
+        "The registry separates source observations, community mapping, approximate references, unresolved station coordinates, "
+        "and synthetic examples. ‘Not acquired’ means no local dataset is available to assess."
+    )
+    st.dataframe(registry, width="stretch", hide_index=True)
+
+    st.markdown("#### Data quality indicators")
+    indicators = build_quality_indicators(
+        DATA_DIR,
+        rainfall_metadata,
+        waterlogging_records,
+        rainfall_stations,
+        rainfall_observations,
+        osm_features,
+    )
+    st.dataframe(indicators, width="stretch", hide_index=True)
+    st.info(
+        "OpenStreetMap features are community-mapped and are not verified underground assets. "
+        "A feature missing from OSM does not establish that infrastructure is absent on the ground. "
+        "Waterlogging markers are approximate reported locations, not precise incident coordinates. "
+        "Synthetic examples are available only in the separately labelled demonstration mode.",
+        icon="ℹ️",
+    )
+
+    with st.expander("Technical details: original CSV schemas and raw fields"):
+        schema_rows = []
+        for filename in (
+            "rainfall_telemetry_2021_2025.csv",
+            "rainfall_telemetry_2026_2030.csv",
+            "rainfall_observations.csv",
+            "rainfall_daily_summary.csv",
+            "rainfall_event_clusters.csv",
+            "waterlogging_evidence.csv",
+            "demo_hotspots.csv",
+            "demo_drainage_segments.csv",
+            "demo_reports.csv",
+        ):
+            columns = pd.read_csv(DATA_DIR / filename, nrows=0).columns.tolist()
+            schema_rows.append({"File": filename, "Columns in file": ", ".join(columns)})
+        st.dataframe(pd.DataFrame(schema_rows), width="stretch", hide_index=True)
+        st.caption(
+            "NWIC raw Latitude/Longitude fields and Data Acquisition Time text are preserved in the source files. "
+            "The processed rainfall file retains the original timestamp in source_timestamp and the parsed, timezone-naive "
+            "timestamp separately."
+        )
+
+    with st.expander("Technical details: source metadata, CRS, retrieval and validation"):
+        st.markdown("**OSM snapshot for the selected map area**")
+        st.json(osm_metadata if osm_metadata is not None else {"status": "No matching local metadata available"})
+        st.markdown("**NWIC rainfall metadata and validation**")
+        st.json(rainfall_metadata)
+        st.markdown("**Public waterlogging references metadata**")
+        st.json(waterlogging_metadata)
+        st.markdown("**Pilot location and study-area metadata**")
+        st.json(load_json_data("pilot_locations_metadata.json"))
+        st.json(load_json_data("study_area_metadata.json"))
+        st.markdown("**Original OSM extent metadata**")
+        st.json(load_original_study_area_metadata())
+
+    with st.expander("Technical details: audit report, attribution and licensing"):
+        st.markdown((DATA_DIR / "data_audit_report.md").read_text(encoding="utf-8"))
+        st.markdown(
+            "OSM-derived data attribution: **© OpenStreetMap contributors** · Open Database License (ODbL). "
+            "NWIC portal metadata labels its license ‘Other (Open)’; exact terms are not specified in the available metadata. "
+            "News-source reuse terms are not recorded locally; source URLs remain attached to the individual references."
+        )
+
+
 def render_real_data_pilot():
     pilot_locations = load_pilot_locations()
     pilot_bbox = bbox_from_point_geojson(pilot_locations, padding_meters=1000)
@@ -623,20 +733,14 @@ def render_real_data_pilot():
         st.dataframe(pd.DataFrame(station_rows), width="stretch", hide_index=True)
 
     with audit_tab:
-        st.subheader("Dataset provenance and limitations")
-        st.markdown("**OSM features**")
-        if osm_metadata:
-            st.json(osm_metadata)
-        else:
-            st.write("No OSM cache is available for this map extent.")
-        st.markdown("**Rainfall resources**")
-        st.json(rainfall_metadata)
-        st.markdown("**Public waterlogging references**")
-        st.json(waterlogging_metadata)
-        st.dataframe(
-            waterlogging_records[["location_name", "reported_period", "repeat_hotspot_status", "geocoding_accuracy_uncertainty", "source_url"]],
-            width="stretch",
-            hide_index=True,
+        _render_data_audit(
+            osm_features,
+            osm_metadata,
+            rainfall_metadata,
+            waterlogging_metadata,
+            waterlogging_records,
+            rainfall_stations,
+            rainfall_observations,
         )
 
 

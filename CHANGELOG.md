@@ -9,6 +9,8 @@ This file records only milestones supported by the available repository history 
 - Updated the data audit and project handoff to reflect zero currently verified rainfall station locations.
 - Upgraded Rainfall Analysis with station/date filters, point-only observed-reading charts, record-level statistics, coverage/gap summaries, and filtered CSV export.
 - Preserved original NWIC timestamp text in processed observations; original downloaded CSVs remain unchanged.
+- Replaced the raw-JSON Data Audit presentation with plain-language data status cards, a file-backed dataset registry, and observed quality indicators; retained schemas, metadata, validation notes, attribution, licensing and audit report in expandable technical sections.
+- Added Data Audit tests for file-matched counts, unresolved/unknown status handling, coordinate checks, and real/synthetic Streamlit mode rendering.
 
 ## v0.3-real-data-pilot — 2026-12-07
 

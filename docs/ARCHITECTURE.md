@@ -8,11 +8,12 @@
 - `rainfall_data.py` validates and processes NWIC CSV resources into normalized observations, daily summaries, event clusters, station GeoJSON, and metadata. This is an offline processing module; the dashboard loads its prepared files rather than downloading and reprocessing the portal on each rerun.
 - `rainfall_analysis.py` provides testable station/date filtering, observed-record statistics, duplicate/missing-value checks, and between-record gap summaries. It does not interpolate readings or calculate new daily/event totals.
 - `rainfall_station_map.py` validates station coordinate evidence conservatively, creates the Delhi-centered station map, and prepares the station information table. A point is plotted only when CRS, coordinate order, and authoritative station location are confirmed.
-- `tests/` contains pytest tests for the scoring engine, OSM conversion/cache and empty-data handling, rainfall processing and analysis, and real-data audit expectations.
+- `data_audit.py` builds the file-backed dataset registry and quality indicators used by the Data Audit tab. It reads source counts and missingness from local files and keeps unresolved or unavailable facts explicit.
+- `tests/` contains pytest tests for the scoring engine, OSM conversion/cache and empty-data handling, rainfall processing and analysis, station-map validation, and Data Audit calculations/rendering.
 
 ## Dashboard and navigation
 
-The sidebar mode selector defaults to **Real-data pilot**. Its tabs are Central Delhi map, Rainfall analysis, Rainfall station map, and Data audit. These show community-mapped OSM, approximate reported waterlogging references, filtered observed rainfall records and coverage, unresolved station locations, and dataset metadata/limitations.
+The sidebar mode selector defaults to **Real-data pilot**. Its tabs are Central Delhi map, Rainfall analysis, Rainfall station map, and Data audit. The Data Audit tab presents plain-language status cards, a registry of actual source and demonstration datasets, and observed missingness, duplicate, coordinate, CRS, timezone, and gap indicators. Expanded technical sections retain CSV schemas, full metadata, retrieval/provenance details, validation notes, attribution, licensing, and the audit report. Raster rows remain explicitly unavailable until authentic files are acquired.
 
 The separately selectable **Synthetic demonstration** retains the original candidate dashboard: controls, map, priority queue, selected-candidate details, evidence confidence, weighted contribution explanation, and what-if simulation. Its example records are synthetic and must not be interpreted as observations.
 
@@ -26,6 +27,7 @@ NWIC portal CSVs ──(offline validation/normalization: rainfall_data.py)─�
 Overpass API ───────(osm_data.py, local cached GeoJSON + metadata)─────────────────────────────────────────┤
 News/PWD + OSM geocoding ──(curated approximate references + metadata)────────────────────────────────────┤
 Synthetic CSVs ───────────────────────────────────────────────────────> opt-in demonstration branch ───────┘
+Local data + metadata ──(data_audit.py)───────────────────────────────> Data Audit registry and checks
 ```
 
 The checked-in prepared data has provenance files in `data/`. Refresh or regeneration procedures and limitations are summarized in [DATA_CATALOG.md](DATA_CATALOG.md). Failure to find a mapped feature does not establish that infrastructure is absent.

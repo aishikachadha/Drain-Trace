@@ -39,6 +39,7 @@ osm_data.py              Overpass retrieval, GeoJSON conversion and local cache
 rainfall_data.py         NWIC CSV validation and offline processing
 rainfall_analysis.py     Station/date filters and observed-record statistics
 rainfall_station_map.py  Conservative station validation and Delhi map
+data_audit.py            File-backed dataset registry and quality indicators
 data/                    Source snapshots, derived files, GeoJSON and metadata
 tests/                   Pytest coverage for engine, OSM, rainfall and data audit
 docs/                    Architecture, data catalog, development and project handoff

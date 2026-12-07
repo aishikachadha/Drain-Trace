@@ -3,11 +3,11 @@
 **Status date:** 2026-12-07
 **Repository version label:** `v0.3-real-data-pilot`
 **Baseline commit:** `afca914921b863ea693af0e7958c5b55b091b586`
-**Current task changes:** uncommitted; no commit was created.
+**Current task changes:** Phase 1 Task 3 Data Audit improvements are uncommitted; no commit was created.
 
 ## Architecture and features
 
-DrainTrace is a Streamlit/Folium Central Delhi geospatial pilot. `app.py` defaults to a real-data view with four tabs (map, rainfall analysis, station map, data audit) and retains a separate opt-in synthetic candidate dashboard. `osm_data.py` fetches/caches Overpass features; `rainfall_data.py` validates and processes NWIC CSV resources offline; `rainfall_analysis.py` filters and summarizes received readings; `draintrace_engine.py` contains the original synthetic weighted score and what-if calculation. The current score is not applied as a validated real-world prediction. Details: [architecture](docs/ARCHITECTURE.md).
+DrainTrace is a Streamlit/Folium Central Delhi geospatial pilot. `app.py` defaults to a real-data view with four tabs (map, rainfall analysis, station map, data audit) and retains a separate opt-in synthetic candidate dashboard. `osm_data.py` fetches/caches Overpass features; `rainfall_data.py` validates and processes NWIC CSV resources offline; `rainfall_analysis.py` filters and summarizes received readings; `data_audit.py` assembles file-backed dataset registry and quality indicators; `draintrace_engine.py` contains the original synthetic weighted score and what-if calculation. The current score is not applied as a validated real-world prediction. Details: [architecture](docs/ARCHITECTURE.md).
 
 ## Data currently available
 
@@ -30,11 +30,11 @@ See the [data catalog](docs/DATA_CATALOG.md) for schemas, counts, coverage, sour
 
 ## Tests and verification
 
-Verified 2026-12-07: 45 pytest tests passed; Python compilation succeeded for all source and test modules. Streamlit AppTest exercised the real-data dashboard and confirmed that the Rainfall Analysis observation table renders 1,180 rows with its source timestamp column and a CSV download control. The app server reported startup, but the in-app browser could not connect to its localhost port in this environment. The processed rainfall file has 1,180 rows and includes the preserved raw `source_timestamp` column.
+Verified 2026-12-07: 49 pytest tests passed; Python compilation succeeded for all source and test modules. Streamlit AppTest exercised the real-data Data Audit (including its registry and quality results) and synthetic demonstration mode without exceptions. Registry assertions matched local files: 3,192 pilot OSM features, 1,180 processed rainfall observations, 5 reported waterlogging references, 6 rainfall station records, 6,799 legacy daily-summary rows, 509 legacy event clusters, and 18 synthetic rows across three files. Raster datasets remain unavailable. The processed rainfall file retains raw `source_timestamp` values.
 
 ## Pending phases and next task
 
-The roadmap in [docs/ROADMAP.md](docs/ROADMAP.md) covers repository handover, existing dashboard/data quality, real-data validation, terrain, feature data, model evaluation, explainability, and deployment. Phase 1 Task 1 (station map correction) is complete; Phase 1 Task 2 (historical rainfall analysis, including the observation-table timestamp bug fix) is complete pending user review. The recommended next task is the Data Audit redesign named in the development plan, but it has not started and requires review/approval after this task.
+The roadmap in [docs/ROADMAP.md](docs/ROADMAP.md) covers repository handover, existing dashboard/data quality, real-data validation, terrain, feature data, model evaluation, explainability, and deployment. Phase 1 Tasks 1–3 (station map correction, rainfall analysis and its table bug fix, and the Data Audit dashboard) are implemented pending user review. No subsequent development task is approved; wait for user review before proceeding.
 
 ## Documentation and handoff
 
