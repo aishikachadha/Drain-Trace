@@ -1,0 +1,40 @@
+# Python virtual environments and interpreter artifacts
+.venv/
+venv/
+**/.venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Test and tool caches
+.pytest_cache/
+**/.pytest_cache/
+
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+**/*secret*
+**/*credential*
+**/*.pem
+**/*.key
+
+# Temporary files and logs
+tmp/
+temp/
+**/tmp/
+**/temp/
+*.tmp
+*.temp
+*.part
+*.bak
+*.swp
+*~
+*.log
+
+# Operating-system files
+.DS_Store
+Thumbs.db

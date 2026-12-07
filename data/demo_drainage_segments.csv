@@ -1,0 +1,7 @@
+segment_name,start_lat,start_lon,end_lat,end_lon,status
+Illustrative corridor 1,28.6312,77.2167,28.6365,77.2225,mapped
+Illustrative corridor 2,28.6365,77.2225,28.6401,77.2295,mapped
+Illustrative corridor 3,28.6205,77.1955,28.6250,77.2050,mapped
+Uncertain connection 1,28.6250,77.2050,28.6312,77.2167,uncertain
+Illustrative corridor 4,28.6069,77.2198,28.6120,77.2285,mapped
+Uncertain connection 2,28.6283,77.2454,28.6365,77.2225,uncertain

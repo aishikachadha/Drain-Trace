@@ -1,0 +1,472 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2207415,
+          28.624284
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12192814642",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2207519,
+          28.6246122
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12192822777",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2233303,
+          28.6171948
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12246248281",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2184996,
+          28.6193739
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12246294096",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.223595,
+          28.6170503
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12246295482",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2239903,
+          28.616827
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12246298449",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.2228993,
+          28.6174448
+        ]
+      },
+      "properties": {
+        "osm_id": "node/12246307179",
+        "osm_type": "node",
+        "feature_class": "Drain manhole",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "",
+        "man_made": "manhole",
+        "manhole": "drain",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "man_made": "manhole",
+          "manhole": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2416725,
+            28.6265835
+          ],
+          [
+            77.2434862,
+            28.6257098
+          ],
+          [
+            77.2445811,
+            28.6247779
+          ],
+          [
+            77.2455875,
+            28.6239479
+          ],
+          [
+            77.2461515,
+            28.6233606
+          ],
+          [
+            77.2473514,
+            28.6214336
+          ],
+          [
+            77.2474731,
+            28.6212055
+          ],
+          [
+            77.2476445,
+            28.621123
+          ],
+          [
+            77.2481103,
+            28.6210318
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/80499284",
+        "osm_type": "way",
+        "feature_class": "Mapped drain",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "drain",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "waterway": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1917653,
+            28.6215638
+          ],
+          [
+            77.190907,
+            28.6197131
+          ],
+          [
+            77.1898073,
+            28.6182769
+          ],
+          [
+            77.1897429,
+            28.6177283
+          ],
+          [
+            77.1894479,
+            28.6164121
+          ],
+          [
+            77.1891957,
+            28.614851
+          ],
+          [
+            77.1884286,
+            28.6112178
+          ],
+          [
+            77.1902579,
+            28.6092563
+          ],
+          [
+            77.1905892,
+            28.6090194
+          ],
+          [
+            77.1937429,
+            28.6060563
+          ],
+          [
+            77.1962167,
+            28.6037441
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/80678179",
+        "osm_type": "way",
+        "feature_class": "Mapped drain",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "drain",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "layer": "-1",
+          "tunnel": "culvert",
+          "waterway": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2440592,
+            28.6123711
+          ],
+          [
+            77.2444318,
+            28.6121853
+          ],
+          [
+            77.2450764,
+            28.612127
+          ],
+          [
+            77.2455912,
+            28.6121118
+          ],
+          [
+            77.2462557,
+            28.6120242
+          ],
+          [
+            77.2465467,
+            28.6119619
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/973071356",
+        "osm_type": "way",
+        "feature_class": "Mapped stream",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "stream",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "waterway": "stream"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.1962167,
+            28.6037441
+          ],
+          [
+            77.19657,
+            28.6034517
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1386512967",
+        "osm_type": "way",
+        "feature_class": "Mapped drain",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "drain",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "layer": "-1",
+          "tunnel": "culvert",
+          "waterway": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.19657,
+            28.6034517
+          ],
+          [
+            77.1969834,
+            28.6029703
+          ],
+          [
+            77.1995598,
+            28.5981311
+          ],
+          [
+            77.1997143,
+            28.5971434
+          ],
+          [
+            77.1996637,
+            28.5962939
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1386512968",
+        "osm_type": "way",
+        "feature_class": "Mapped drain",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "drain",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "layer": "-1",
+          "waterway": "drain"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            77.2070795,
+            28.6335556
+          ],
+          [
+            77.2069928,
+            28.6326191
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": "way/1393239775",
+        "osm_type": "way",
+        "feature_class": "Mapped drain",
+        "name": "Unnamed community-mapped feature",
+        "display_name": "Unnamed community-mapped feature",
+        "waterway": "drain",
+        "man_made": "",
+        "manhole": "",
+        "inlet": "",
+        "community_mapped": true,
+        "tags": {
+          "layer": "-1",
+          "tunnel": "yes",
+          "waterway": "drain"
+        }
+      }
+    }
+  ]
+}

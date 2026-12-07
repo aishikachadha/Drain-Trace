@@ -1,0 +1,122 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.222333, 28.637179]},
+      "properties": {
+        "location_id": "PILOT-01",
+        "original_name": "Minto Bridge underpass",
+        "resolved_name": "Minto Bridge",
+        "role": "pilot anchor and publicly reported waterlogging location",
+        "geocoder": "Nominatim OSM search; coordinate selected from official Delhi PWD appendix",
+        "geocoder_query": "Minto Bridge",
+        "geocoder_osm_reference": "way/596346053",
+        "geocoder_result_coordinates": [77.2223103, 28.6365576],
+        "coordinate_source": "Delhi PWD appendix VII location table; Y=28.637179, X=77.222333",
+        "coordinate_source_url": "https://ifc.delhi.gov.in/sites/default/files/inline-files/appendix_vii.pdf#page=1",
+        "geocoding_accuracy_note": "Official PWD listed site point; source gives no accuracy radius. Nominatim's nearby bridge centroid is about 69 m away. This is a site reference, not a measured incident point.",
+        "source_urls": [
+          "https://www.hindustantimes.com/cities/delhi-news/21-delhi-spots-emerge-as-repeat-waterlogging-trouble-zones-traffic-police-101787105799479.html",
+          "https://timesofindia.indiatimes.com/city/delhi/minto-bridge-168-more-underpasses-declared-prone-to-waterlogging/articleshow/131976209.cms"
+        ],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.2410437, 28.6281909]},
+      "properties": {
+        "location_id": "PILOT-02",
+        "original_name": "ITO",
+        "resolved_name": "ITO metro station",
+        "role": "pilot anchor",
+        "geocoder": "Nominatim OSM search",
+        "geocoder_query": "ITO, Delhi",
+        "geocoder_osm_reference": "node/9584236508",
+        "geocoder_result_bbox_south_north_west_east": [28.6231909, 28.6331909, 77.2360437, 77.2460437],
+        "coordinate_source": "OpenStreetMap station node returned by Nominatim",
+        "coordinate_source_url": "https://nominatim.openstreetmap.org/",
+        "geocoding_accuracy_note": "Mapped station node; Nominatim does not provide a positional accuracy statistic. Not a waterlogging incident point.",
+        "source_urls": [],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.2190574, 28.6265764]},
+      "properties": {
+        "location_id": "PILOT-03",
+        "original_name": "Janpath–Tolstoy Marg",
+        "resolved_name": "Janpath Metro Station Gate Number 2, Tolstoy Marg",
+        "role": "publicly reported waterlogging corridor reference",
+        "geocoder": "Nominatim OSM search",
+        "geocoder_query": "Janpath Tolstoy Marg, New Delhi, India",
+        "geocoder_osm_reference": "node/5056205486",
+        "geocoder_result_bbox_south_north_west_east": [28.6265264, 28.6266264, 77.2190074, 77.2191074],
+        "coordinate_source": "OpenStreetMap subway-entrance node returned by Nominatim",
+        "coordinate_source_url": "https://nominatim.openstreetmap.org/",
+        "geocoding_accuracy_note": "Nearby mapped station gate on Tolstoy Marg used as a corridor locator; the article does not publish an incident coordinate or identify this gate as the exact point.",
+        "source_urls": ["https://www.hindustantimes.com/cities/delhi-news/21-delhi-spots-emerge-as-repeat-waterlogging-trouble-zones-traffic-police-101787105799479.html"],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.2360171, 28.6150032]},
+      "properties": {
+        "location_id": "PILOT-04",
+        "original_name": "Purana Quila Road–C-Hexagon",
+        "resolved_name": "Purana Quila Road (OSM way segment centroid)",
+        "role": "publicly reported waterlogging corridor reference",
+        "geocoder": "Photon geocoder using OpenStreetMap data",
+        "geocoder_query": "C-Hexagon Purana Qila Road, New Delhi, India",
+        "geocoder_osm_reference": "way/562202340",
+        "geocoder_result_bbox_south_north_west_east": [28.6145496, 28.6158289, 77.234069, 77.2379217],
+        "coordinate_source": "OpenStreetMap road-way segment returned by Photon",
+        "coordinate_source_url": "https://photon.komoot.io/",
+        "geocoding_accuracy_note": "Point is the geocoder's representative point for a named road segment, not the C-Hexagon junction or an exact incident point. The returned segment extent is retained for uncertainty context.",
+        "source_urls": ["https://www.hindustantimes.com/cities/delhi-news/21-delhi-spots-emerge-as-repeat-waterlogging-trouble-zones-traffic-police-101787105799479.html"],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.2510756, 28.6298547]},
+      "properties": {
+        "location_id": "PILOT-05",
+        "original_name": "Near Delhi Secretariat",
+        "resolved_name": "Delhi Secretariat building",
+        "role": "publicly reported nearby waterlogging reference",
+        "geocoder": "Nominatim OSM search",
+        "geocoder_query": "Delhi Secretariat",
+        "geocoder_osm_reference": "way/148322367",
+        "geocoder_result_bbox_south_north_west_east": [28.6293634, 28.6303215, 77.2505226, 77.2516004],
+        "coordinate_source": "OpenStreetMap building centroid returned by Nominatim",
+        "coordinate_source_url": "https://nominatim.openstreetmap.org/",
+        "geocoding_accuracy_note": "Building centroid is a locator for the area described as near the Secretariat; the article does not give an exact incident point. Building bounds are retained as context.",
+        "source_urls": ["https://timesofindia.indiatimes.com/city/delhi/minto-bridge-168-more-underpasses-declared-prone-to-waterlogging/articleshow/131976209.cms"],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [77.2495544, 28.6311624]},
+      "properties": {
+        "location_id": "PILOT-06",
+        "original_name": "Near Indira Gandhi Indoor Stadium, gates 6–22",
+        "resolved_name": "Indira Gandhi Arena",
+        "role": "publicly reported nearby waterlogging corridor reference",
+        "geocoder": "Nominatim OSM search",
+        "geocoder_query": "Indira Gandhi Indoor Stadium, Delhi",
+        "geocoder_osm_reference": "way/111698030",
+        "geocoder_result_bbox_south_north_west_east": [28.6304075, 28.6319393, 77.2486985, 77.2504155],
+        "coordinate_source": "OpenStreetMap stadium-building centroid returned by Nominatim",
+        "coordinate_source_url": "https://nominatim.openstreetmap.org/",
+        "geocoding_accuracy_note": "Building centroid is a locator for the reported gate-6-to-22 corridor, not an exact gate or incident point. Building bounds are retained as context.",
+        "source_urls": ["https://timesofindia.indiatimes.com/city/delhi/minto-bridge-168-more-underpasses-declared-prone-to-waterlogging/articleshow/131976209.cms"],
+        "geocoded_on_utc_date": "2026-12-06"
+      }
+    }
+  ]
+}

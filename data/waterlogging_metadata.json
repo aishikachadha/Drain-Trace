@@ -1,0 +1,20 @@
+{
+  "dataset_name": "Publicly reported Central Delhi waterlogging location references",
+  "source_urls": [
+    "https://www.hindustantimes.com/cities/delhi-news/21-delhi-spots-emerge-as-repeat-waterlogging-trouble-zones-traffic-police-101787105799479.html",
+    "https://timesofindia.indiatimes.com/city/delhi/minto-bridge-168-more-underpasses-declared-prone-to-waterlogging/articleshow/131976209.cms"
+  ],
+  "retrieved_on_utc_date": "2026-12-06",
+  "record_count": 5,
+  "coordinate_reference_system": "WGS 84 (EPSG:4326) interpreted from OSM geocoder results and the cited official Delhi PWD coordinate table",
+  "displayed_reference_point_bbox_south_west_north_east": [28.6150032, 77.2190574, 28.637179, 77.2510756],
+  "temporal_coverage": "Source-reported periods vary by record; see reported_period. No record has a precise incident date.",
+  "repeat_hotspot_coverage": "Only records explicitly described as repeat are marked yes; 'not explicitly stated' is retained as unknown, not false.",
+  "limitations": [
+    "This is a curated set of five named references, not an exhaustive official incident dataset.",
+    "News reports name areas and corridors but do not supply exact incident coordinates or dates for these records.",
+    "Map coordinates are sourced landmark, building-centroid, entrance-node or road-segment reference points and are not presented as precise event locations.",
+    "The Delhi Secretariat and Indoor Stadium reports describe nearby areas; their geocoded building centroids are locators only."
+  ],
+  "data_provenance": "Each row retains the reporting URL, geocoding service/result, coordinate uncertainty note, reported period, and repeat-hotspot wording status."
+}

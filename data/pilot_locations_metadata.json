@@ -1,0 +1,17 @@
+{
+  "source": "User-specified Central Delhi pilot landmarks, geocoded against OpenStreetMap and cross-checked with cited public sources",
+  "geocoders": [
+    "Nominatim Search API (OpenStreetMap)",
+    "Photon geocoder (OpenStreetMap data)",
+    "Delhi PWD published coordinates for Minto Bridge"
+  ],
+  "geocoded_on_utc_date": "2026-12-06",
+  "coordinate_reference_system": "WGS 84 (EPSG:4326); GeoJSON coordinates are longitude, latitude",
+  "feature_count": 6,
+  "limitations": [
+    "Several news reports describe a corridor or a location near a landmark, not a precise incident point.",
+    "Representative geocoder points are explicitly marked with their match type and uncertainty; they are not claimed to be exact incident coordinates.",
+    "The C-Hexagon report matched an OSM road segment, not the exact junction."
+  ],
+  "attribution": "© OpenStreetMap contributors; ODbL 1.0"
+}

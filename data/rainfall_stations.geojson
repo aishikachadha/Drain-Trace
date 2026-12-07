@@ -1,0 +1,131 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.119038,
+          28.796799
+        ]
+      },
+      "properties": {
+        "station_name": "Alipur Store",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 131,
+        "coverage_start": "2023-06-25 14:30:00",
+        "coverage_end": "2026-05-04 22:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.127142,
+          28.65905
+        ]
+      },
+      "properties": {
+        "station_name": "Basaidarapur Office Complex",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 190,
+        "coverage_start": "2023-06-25 13:30:00",
+        "coverage_end": "2026-04-07 23:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.869894,
+          28.535405
+        ]
+      },
+      "properties": {
+        "station_name": "Dhansa_1",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 149,
+        "coverage_start": "2023-06-25 13:30:00",
+        "coverage_end": "2026-05-13 20:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.001355,
+          28.73826
+        ]
+      },
+      "properties": {
+        "station_name": "Kanjhawala Store",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 221,
+        "coverage_start": "2023-06-25 14:30:00",
+        "coverage_end": "2026-10-30 13:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.270206,
+          28.641608
+        ]
+      },
+      "properties": {
+        "station_name": "L.M. Bund Office Complex",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 305,
+        "coverage_start": "2023-06-30 20:30:00",
+        "coverage_end": "2026-10-31 00:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.31404,
+          28.728831
+        ]
+      },
+      "properties": {
+        "station_name": "Rohini Office Complex",
+        "agency": "Delhi SW GW",
+        "station_id": null,
+        "station_id_status": "No station-ID field exists in the source CSV; grouped by station name only.",
+        "observation_count": 184,
+        "coverage_start": "2023-06-25 15:30:00",
+        "coverage_end": "2026-11-13 10:00:00",
+        "coordinates_from": "NWIC CSV Latitude/Longitude fields, reordered after geographic-range validation",
+        "coordinate_validation": "Plausible Delhi geographic position; source CRS not stated and requires confirmation."
+      }
+    }
+  ]
+}

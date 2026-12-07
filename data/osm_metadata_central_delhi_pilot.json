@@ -1,0 +1,18 @@
+{
+  "source": "OpenStreetMap contributors via Overpass API",
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "Open Database License (ODbL)",
+  "download_date_utc": "2026-12-06",
+  "retrieved_at_utc": "2026-12-06T19:41:45.514596+00:00",
+  "osm_data_timestamp": "2026-12-06T19:40:19Z",
+  "query_bbox": {
+    "south": 28.60602008825009,
+    "west": 77.20882332507647,
+    "north": 28.64616211174991,
+    "east": 77.26130967492352
+  },
+  "cache_id": "central_delhi_pilot",
+  "retrieved_feature_count": 3192,
+  "feature_count": 3192
+}

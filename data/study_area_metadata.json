@@ -1,0 +1,21 @@
+{
+  "default_study_area": "central_delhi_pilot",
+  "coordinate_reference_system": "WGS 84 (EPSG:4326)",
+  "areas": {
+    "central_delhi_pilot": {
+      "name": "Minto Bridge–ITO pilot · Central Delhi",
+      "bbox_south_west_north_east": [28.6060200883, 77.2088233251, 28.6461621117, 77.2613096749],
+      "bbox_method": "Envelope of the six geocoded pilot reference points with a 1,000 m context buffer; longitude buffer adjusts for latitude.",
+      "reference_locations_file": "pilot_study_locations.geojson",
+      "geocoded_on_utc_date": "2026-12-06",
+      "crs": "EPSG:4326"
+    },
+    "original_demo": {
+      "name": "Original synthetic demo area",
+      "bbox_south_west_north_east": [28.5992, 77.1955, 28.641, 77.246],
+      "bbox_method": "Preserved from the previous OSM query metadata; its original input locations and indicators are synthetic.",
+      "osm_cache_file": "osm_features.geojson",
+      "crs": "EPSG:4326"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+site_id,site_name,lat,lon,runoff_convergence,waterlogging_evidence,drainage_gap,population_exposure,evidence_confidence,report_count,inspection_note
+DT-01,Demo Site A,28.6312,77.2167,82,75,88,72,82,7,High combined indicators; inspect the apparent gap between the surface-flow path and mapped corridor.
+DT-02,Demo Site B,28.6401,77.2295,91,87,72,94,90,11,Highest exposure and repeated synthetic reports; prioritise field verification in this scenario.
+DT-03,Demo Site C,28.6205,77.1955,68,52,78,65,64,4,Potential network discontinuity; more field evidence is needed before assigning a repair.
+DT-04,Demo Site D,28.6069,77.2198,74,69,62,81,76,6,Elevated runoff and exposure indicators; inspect inlet capacity and nearby surface pathways.
+DT-05,Demo Site E,28.5992,77.2054,44,27,38,53,58,2,Lower relative priority in the synthetic sample; retain for monitoring rather than immediate intervention.
+DT-06,Demo Site F,28.6283,77.2454,77,61,85,88,71,5,Large drainage-gap and exposure indicators; verify the mapped network and local drainage assets.

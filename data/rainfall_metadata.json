@@ -1,0 +1,212 @@
+{
+  "source": "Delhi Surface Water Ground Water Department via National Water Data Portal (NWIC)",
+  "dataset_page": "https://nwdp.nwic.gov.in/dataset/rainfall-telemetry-hourly-delhi-surface-water-groundwater-department",
+  "portal_last_updated_utc": "2026-12-04T00:31:00Z",
+  "downloaded_on_utc_date": "2026-12-06",
+  "resource_metadata": [
+    {
+      "source_file": "rainfall_telemetry_2021_2025.csv",
+      "resource_period_label": "2021–2025 resource",
+      "record_count": 838,
+      "station_count": 6,
+      "station_id_field": null,
+      "station_names": [
+        "Alipur Store",
+        "Basaidarapur Office Complex",
+        "Dhansa_1",
+        "Kanjhawala Store",
+        "L.M. Bund Office Complex",
+        "Rohini Office Complex"
+      ],
+      "temporal_coverage_start": "2023-06-25 13:30:00",
+      "temporal_coverage_end": "2025-10-08 10:00:00",
+      "missing_source_cell_count": 0,
+      "duplicate_station_timestamp_count": 0,
+      "rainfall_min_mm": 0.1,
+      "rainfall_max_mm": 47.0,
+      "coordinate_order_interpretation": "source Latitude/Longitude labels appear swapped; normalized as latitude=source Longitude, longitude=source Latitude",
+      "coordinate_note": "The source's Latitude column contains 76.87–77.31 and Longitude contains 28.54–28.80. These fall in longitude and latitude ranges respectively for Delhi; analysis latitude/longitude were reordered. Raw source columns are retained below. The source does not state a CRS, so EPSG:4326 remains an interpretation requiring confirmation.",
+      "source_timezone": "Not stated in downloaded CSV; timestamps preserved as local naive values.",
+      "source_crs": "Not stated in downloaded CSV; geographic interpretation is plausible but not independently confirmed.",
+      "source_url": "https://nwdp.nwic.gov.in/dataset/c4fd33e4-73a9-47f7-ac61-e2053b9006e4/resource/2297dc90-dce1-420e-98ab-4f8855dfade7/download/rainfall_tel_hr_delhi_sw_gw_dl_2021_2025.csv",
+      "dataset_page": "https://nwdp.nwic.gov.in/dataset/rainfall-telemetry-hourly-delhi-surface-water-groundwater-department",
+      "downloaded_on_utc_date": "2026-12-06",
+      "portal_last_updated_utc": "2026-12-04T00:31:00Z",
+      "source_declared_period": "2021–2025 resource"
+    },
+    {
+      "source_file": "rainfall_telemetry_2026_2030.csv",
+      "resource_period_label": "2026–2030 resource (observed records only)",
+      "record_count": 342,
+      "station_count": 6,
+      "station_id_field": null,
+      "station_names": [
+        "Alipur Store",
+        "Basaidarapur Office Complex",
+        "Dhansa_1",
+        "Kanjhawala Store",
+        "L.M. Bund Office Complex",
+        "Rohini Office Complex"
+      ],
+      "temporal_coverage_start": "2026-01-01 04:00:00",
+      "temporal_coverage_end": "2026-11-13 10:00:00",
+      "missing_source_cell_count": 0,
+      "duplicate_station_timestamp_count": 0,
+      "rainfall_min_mm": 0.5,
+      "rainfall_max_mm": 40.5,
+      "coordinate_order_interpretation": "source Latitude/Longitude labels appear swapped; normalized as latitude=source Longitude, longitude=source Latitude",
+      "coordinate_note": "The source's Latitude column contains 76.87–77.31 and Longitude contains 28.54–28.80. These fall in longitude and latitude ranges respectively for Delhi; analysis latitude/longitude were reordered. Raw source columns are retained below. The source does not state a CRS, so EPSG:4326 remains an interpretation requiring confirmation.",
+      "source_timezone": "Not stated in downloaded CSV; timestamps preserved as local naive values.",
+      "source_crs": "Not stated in downloaded CSV; geographic interpretation is plausible but not independently confirmed.",
+      "source_url": "https://nwdp.nwic.gov.in/dataset/c4fd33e4-73a9-47f7-ac61-e2053b9006e4/resource/f044fbd1-bac2-4897-8a54-6437ef4b0c6e/download/rainfall_tel_hr_delhi_sw_gw_dl_2026_2030.csv",
+      "dataset_page": "https://nwdp.nwic.gov.in/dataset/rainfall-telemetry-hourly-delhi-surface-water-groundwater-department",
+      "downloaded_on_utc_date": "2026-12-06",
+      "portal_last_updated_utc": "2026-12-04T00:31:00Z",
+      "source_declared_period": "2026–2030 resource (observed records only)"
+    }
+  ],
+  "combined_observation_count": 1180,
+  "station_count": 6,
+  "station_names": [
+    "Alipur Store",
+    "Basaidarapur Office Complex",
+    "Dhansa_1",
+    "Kanjhawala Store",
+    "L.M. Bund Office Complex",
+    "Rohini Office Complex"
+  ],
+  "records_per_station": {
+    "Alipur Store": 131,
+    "Basaidarapur Office Complex": 190,
+    "Dhansa_1": 149,
+    "Kanjhawala Store": 221,
+    "L.M. Bund Office Complex": 305,
+    "Rohini Office Complex": 184
+  },
+  "hourly_slot_coverage_by_station": [
+    {
+      "station_name": "Alipur Store",
+      "first_observed_hour": "2023-06-25 14:00:00",
+      "last_observed_hour": "2026-05-04 22:00:00",
+      "received_records": 131,
+      "unique_hour_slots_observed": 131,
+      "expected_hour_slots_between_first_and_last": 25065,
+      "unobserved_hour_slots_in_that_span": 24934,
+      "hour_slot_coverage_percent_in_observed_span": 0.5226
+    },
+    {
+      "station_name": "Basaidarapur Office Complex",
+      "first_observed_hour": "2023-06-25 13:00:00",
+      "last_observed_hour": "2026-04-07 23:00:00",
+      "received_records": 190,
+      "unique_hour_slots_observed": 190,
+      "expected_hour_slots_between_first_and_last": 24419,
+      "unobserved_hour_slots_in_that_span": 24229,
+      "hour_slot_coverage_percent_in_observed_span": 0.7781
+    },
+    {
+      "station_name": "Dhansa_1",
+      "first_observed_hour": "2023-06-25 13:00:00",
+      "last_observed_hour": "2026-05-13 20:00:00",
+      "received_records": 149,
+      "unique_hour_slots_observed": 149,
+      "expected_hour_slots_between_first_and_last": 25280,
+      "unobserved_hour_slots_in_that_span": 25131,
+      "hour_slot_coverage_percent_in_observed_span": 0.5894
+    },
+    {
+      "station_name": "Kanjhawala Store",
+      "first_observed_hour": "2023-06-25 14:00:00",
+      "last_observed_hour": "2026-10-30 13:00:00",
+      "received_records": 221,
+      "unique_hour_slots_observed": 221,
+      "expected_hour_slots_between_first_and_last": 29352,
+      "unobserved_hour_slots_in_that_span": 29131,
+      "hour_slot_coverage_percent_in_observed_span": 0.7529
+    },
+    {
+      "station_name": "L.M. Bund Office Complex",
+      "first_observed_hour": "2023-06-30 20:00:00",
+      "last_observed_hour": "2026-10-31 00:00:00",
+      "received_records": 305,
+      "unique_hour_slots_observed": 305,
+      "expected_hour_slots_between_first_and_last": 29237,
+      "unobserved_hour_slots_in_that_span": 28932,
+      "hour_slot_coverage_percent_in_observed_span": 1.0432
+    },
+    {
+      "station_name": "Rohini Office Complex",
+      "first_observed_hour": "2023-06-25 15:00:00",
+      "last_observed_hour": "2026-11-13 10:00:00",
+      "received_records": 184,
+      "unique_hour_slots_observed": 184,
+      "expected_hour_slots_between_first_and_last": 29684,
+      "unobserved_hour_slots_in_that_span": 29500,
+      "hour_slot_coverage_percent_in_observed_span": 0.6199
+    }
+  ],
+  "daily_summary_calendar_rows": 6799,
+  "observed_temporal_coverage_start": "2023-06-25 13:30:00",
+  "observed_temporal_coverage_end": "2026-11-13 10:00:00",
+  "station_temporal_coverage": [
+    {
+      "station_name": "Alipur Store",
+      "min": "2023-06-25 14:30:00",
+      "max": "2026-05-04 22:00:00"
+    },
+    {
+      "station_name": "Basaidarapur Office Complex",
+      "min": "2023-06-25 13:30:00",
+      "max": "2026-04-07 23:00:00"
+    },
+    {
+      "station_name": "Dhansa_1",
+      "min": "2023-06-25 13:30:00",
+      "max": "2026-05-13 20:00:00"
+    },
+    {
+      "station_name": "Kanjhawala Store",
+      "min": "2023-06-25 14:30:00",
+      "max": "2026-10-30 13:00:00"
+    },
+    {
+      "station_name": "L.M. Bund Office Complex",
+      "min": "2023-06-30 20:30:00",
+      "max": "2026-10-31 00:00:00"
+    },
+    {
+      "station_name": "Rohini Office Complex",
+      "min": "2023-06-25 15:30:00",
+      "max": "2026-11-13 10:00:00"
+    }
+  ],
+  "missing_raw_cell_count": 0,
+  "duplicate_station_timestamp_count": 0,
+  "station_id_field_present": false,
+  "station_id_limitation": "Neither downloaded CSV has a station-ID field. Station names are retained as labels and grouping keys; no ID was invented.",
+  "timestamp_format_in_source": "DD-MM-YYYY HH:MM",
+  "timestamp_timezone": "Not specified by the source; parsed timestamps remain naive and are not converted.",
+  "rainfall_measurement_field": "Telemetry Hourly Rainfall (mm)",
+  "rainfall_units": "mm as stated by NWIC column name",
+  "coordinate_source_fields": [
+    "Latitude",
+    "Longitude"
+  ],
+  "coordinate_axis_order_normalized": true,
+  "coordinate_reference_system": "Not specified by source; values map plausibly to Delhi after axis reordering; confirmation from data producer is still needed.",
+  "spatial_coverage_wgs84_interpreted": {
+    "south": 28.535405,
+    "west": 76.869894,
+    "north": 28.796799,
+    "east": 77.31404
+  },
+  "estimated_temporal_completeness": "Daily/hour-slot completeness is reported from observed timestamps; missing hours are not filled with zero.",
+  "event_cluster_rule": "Positive readings grouped by station and split by a gap greater than 6 hours; these are computed clusters, not official storm/event labels.",
+  "outputs": [
+    "rainfall_observations.csv",
+    "rainfall_daily_summary.csv",
+    "rainfall_event_clusters.csv",
+    "rainfall_stations.geojson",
+    "rainfall_metadata.json"
+  ]
+}

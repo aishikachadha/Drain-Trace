@@ -1,0 +1,17 @@
+{
+  "source": "OpenStreetMap contributors via Overpass API",
+  "endpoint": "https://lz4.overpass-api.de/api/interpreter",
+  "attribution": "© OpenStreetMap contributors",
+  "license": "Open Database License (ODbL)",
+  "download_date_utc": "2026-12-06",
+  "retrieved_at_utc": "2026-12-06T07:28:37.226901+00:00",
+  "query_bbox": {
+    "south": 28.5992,
+    "west": 77.1955,
+    "north": 28.641,
+    "east": 77.246
+  },
+  "retrieved_feature_count": 13,
+  "feature_count": 13,
+  "osm_data_timestamp": "2026-12-06T07:26:19Z"
+}
